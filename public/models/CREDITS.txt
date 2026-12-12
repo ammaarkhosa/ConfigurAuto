@@ -1,0 +1,6 @@
+Car Concept (2024). Model and textures by Eric Chadwick, Darmstadt Graphics Group GmbH.
+Source: https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept
+License: Creative Commons Attribution 4.0 International, https://creativecommons.org/licenses/by/4.0/
+Original GLB distributed unchanged. ConfigurAuto fits the model to its preview and applies paint at runtime.
+Khronos and 3D Commerce logos are trademarks of the Khronos Group and excluded from the CC license.
+https://github.com/KhronosGroup/glTF-Sample-Assets/blob/main/LICENSES/LicenseRef-LegalMark-Khronos.txt

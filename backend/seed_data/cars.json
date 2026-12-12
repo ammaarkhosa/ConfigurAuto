@@ -1,0 +1,365 @@
+[
+  {
+    "id": "mustang-gt-2026",
+    "make": "Ford",
+    "model": "Mustang GT",
+    "year": 2026,
+    "bodyStyle": "Coupe",
+    "basePrice": 48995,
+    "modelPath": "/models/CarConcept.glb",
+    "paintMaterialName": "Paint 1 Carmine",
+    "thumbnail": "/photos/mustang.jpg",
+    "specs": {
+      "horsepower": 480,
+      "torque": "415 lb-ft",
+      "zeroToSixty": 4.1,
+      "topSpeed": "161 mph",
+      "drivetrain": "RWD"
+    },
+    "engineSoundCategory": "v8-muscle",
+    "options": {
+      "paint": [
+        {
+          "id": "mustang-paint-shadow",
+          "name": "Shadow Black",
+          "priceAdd": 0,
+          "hex": "#1a1a1a"
+        },
+        {
+          "id": "mustang-paint-rapid",
+          "name": "Rapid Red",
+          "priceAdd": 595,
+          "hex": "#b91c1c"
+        },
+        {
+          "id": "mustang-paint-frozen",
+          "name": "Frozen Blue",
+          "priceAdd": 595,
+          "hex": "#3b82c4"
+        },
+        {
+          "id": "mustang-paint-orange",
+          "name": "Twister Orange",
+          "priceAdd": 795,
+          "hex": "#ea580c"
+        }
+      ],
+      "engine": [
+        {
+          "id": "mustang-engine-gt",
+          "name": "5.0L Coyote V8",
+          "priceAdd": 0
+        },
+        {
+          "id": "mustang-engine-darkhorse",
+          "name": "Dark Horse 5.0L High Output",
+          "priceAdd": 4200,
+          "horsepowerOverride": 500,
+          "zeroToSixtyOverride": 3.8,
+          "incompatibleWith": [
+            "mustang-trans-auto"
+          ]
+        }
+      ],
+      "transmission": [
+        {
+          "id": "mustang-trans-manual",
+          "name": "6-Speed Manual",
+          "priceAdd": 0
+        },
+        {
+          "id": "mustang-trans-auto",
+          "name": "10-Speed Automatic",
+          "priceAdd": 1595,
+          "incompatibleWith": [
+            "mustang-engine-darkhorse"
+          ]
+        }
+      ],
+      "wheels": [
+        {
+          "id": "mustang-wheels-19",
+          "name": "19\" Alloy",
+          "priceAdd": 0
+        },
+        {
+          "id": "mustang-wheels-carbon",
+          "name": "Carbon Fiber Track Pack",
+          "priceAdd": 3500,
+          "incompatibleWith": []
+        }
+      ],
+      "interior": [
+        {
+          "id": "mustang-interior-cloth",
+          "name": "Cloth Sport",
+          "priceAdd": 0
+        },
+        {
+          "id": "mustang-interior-premium",
+          "name": "Premium Leather w/ Mach Stitch",
+          "priceAdd": 2200,
+          "incompatibleWith": []
+        }
+      ]
+    },
+    "reviews": [
+      {
+        "author": "Marcus T.",
+        "rating": 5,
+        "summary": "Manual + Coyote still feels raw. Dark Horse tune is brutal but worth it."
+      },
+      {
+        "author": "Elena R.",
+        "rating": 4.5,
+        "summary": "Daily-able until you bury the throttle. Paint looks deep under studio lights."
+      }
+    ],
+    "compareWith": [
+      "corvette-z06-2025",
+      "porsche-911-gt3-2024"
+    ]
+  },
+  {
+    "id": "porsche-911-gt3-2024",
+    "make": "Porsche",
+    "model": "911 GT3",
+    "year": 2024,
+    "bodyStyle": "Coupe",
+    "basePrice": 223800,
+    "modelPath": "/models/CarConcept.glb",
+    "paintMaterialName": "Paint 1 Carmine",
+    "thumbnail": "/photos/gt3.jpg",
+    "specs": {
+      "horsepower": 502,
+      "torque": "346 lb-ft",
+      "zeroToSixty": 3.2,
+      "topSpeed": "199 mph",
+      "drivetrain": "RWD"
+    },
+    "engineSoundCategory": "i4-sport",
+    "options": {
+      "paint": [
+        {
+          "id": "911-paint-gt-silver",
+          "name": "GT Silver Metallic",
+          "priceAdd": 0,
+          "hex": "#9ca3af"
+        },
+        {
+          "id": "911-paint-guards",
+          "name": "Guards Red",
+          "priceAdd": 0,
+          "hex": "#c41e3a"
+        },
+        {
+          "id": "911-paint-python",
+          "name": "Python Green",
+          "priceAdd": 4260,
+          "hex": "#004225"
+        },
+        {
+          "id": "911-paint-shark",
+          "name": "Shark Blue",
+          "priceAdd": 4260,
+          "hex": "#0077be"
+        }
+      ],
+      "engine": [
+        {
+          "id": "911-engine-4-0",
+          "name": "4.0L Flat-Six NA",
+          "priceAdd": 0
+        },
+        {
+          "id": "911-engine-clubsport",
+          "name": "Clubsport ECU + Exhaust",
+          "priceAdd": 8900,
+          "horsepowerOverride": 518,
+          "zeroToSixtyOverride": 3.1,
+          "incompatibleWith": [
+            "911-trans-pdk-tour"
+          ]
+        }
+      ],
+      "transmission": [
+        {
+          "id": "911-trans-pdk",
+          "name": "7-Speed PDK",
+          "priceAdd": 0
+        },
+        {
+          "id": "911-trans-pdk-tour",
+          "name": "PDK w/ Touring Calibration",
+          "priceAdd": 0,
+          "incompatibleWith": [
+            "911-engine-clubsport"
+          ]
+        }
+      ],
+      "wheels": [
+        {
+          "id": "911-wheels-20",
+          "name": "20/21\" GT3 Alloy",
+          "priceAdd": 0
+        },
+        {
+          "id": "911-wheels-weissach",
+          "name": "Weissach Magnesium Pack",
+          "priceAdd": 18500,
+          "incompatibleWith": []
+        }
+      ],
+      "interior": [
+        {
+          "id": "911-interior-race-tex",
+          "name": "Race-Tex + Carbon",
+          "priceAdd": 0
+        },
+        {
+          "id": "911-interior-full-leather",
+          "name": "Full Leather w/ Contrast Stitch",
+          "priceAdd": 5400,
+          "incompatibleWith": []
+        }
+      ]
+    },
+    "reviews": [
+      {
+        "author": "Jonah K.",
+        "rating": 5,
+        "summary": "NA flat-six screams to 9k. Weissach wheels transform turn-in."
+      },
+      {
+        "author": "Priya S.",
+        "rating": 5,
+        "summary": "Track weapon that still tolerates grocery runs if you respect the clutch."
+      }
+    ],
+    "compareWith": [
+      "mustang-gt-2026",
+      "corvette-z06-2025"
+    ]
+  },
+  {
+    "id": "corvette-z06-2025",
+    "make": "Chevrolet",
+    "model": "Corvette Z06",
+    "year": 2025,
+    "bodyStyle": "Coupe",
+    "basePrice": 106950,
+    "modelPath": "/models/CarConcept.glb",
+    "paintMaterialName": "Paint 1 Carmine",
+    "thumbnail": "/photos/z06.jpg",
+    "specs": {
+      "horsepower": 670,
+      "torque": "460 lb-ft",
+      "zeroToSixty": 2.6,
+      "topSpeed": "189 mph",
+      "drivetrain": "RWD"
+    },
+    "engineSoundCategory": "v8-muscle",
+    "options": {
+      "paint": [
+        {
+          "id": "z06-paint-arctic",
+          "name": "Arctic White",
+          "priceAdd": 0,
+          "hex": "#f5f5f0"
+        },
+        {
+          "id": "z06-paint-torch",
+          "name": "Torch Red",
+          "priceAdd": 500,
+          "hex": "#dc2626"
+        },
+        {
+          "id": "z06-paint-hypersonic",
+          "name": "Hypersonic Gray",
+          "priceAdd": 500,
+          "hex": "#4b5563"
+        },
+        {
+          "id": "z06-paint-hysteria",
+          "name": "Hysteria Purple",
+          "priceAdd": 995,
+          "hex": "#6d28d9"
+        }
+      ],
+      "engine": [
+        {
+          "id": "z06-engine-lt6",
+          "name": "5.5L LT6 Flat-Plane V8",
+          "priceAdd": 0
+        },
+        {
+          "id": "z06-engine-z07",
+          "name": "Z07 Performance Package",
+          "priceAdd": 11500,
+          "zeroToSixtyOverride": 2.4,
+          "topSpeedOverride": "194 mph",
+          "incompatibleWith": [
+            "z06-trans-auto-street"
+          ]
+        }
+      ],
+      "transmission": [
+        {
+          "id": "z06-trans-dct",
+          "name": "8-Speed DCT",
+          "priceAdd": 0
+        },
+        {
+          "id": "z06-trans-auto-street",
+          "name": "Street-Tuned DCT Mapping",
+          "priceAdd": 0,
+          "incompatibleWith": [
+            "z06-engine-z07"
+          ]
+        }
+      ],
+      "wheels": [
+        {
+          "id": "z06-wheels-standard",
+          "name": "20/21\" Z06 Forged",
+          "priceAdd": 0
+        },
+        {
+          "id": "z06-wheels-carbon-ceramic",
+          "name": "Carbon Ceramic + Aero Wheel Set",
+          "priceAdd": 9900,
+          "incompatibleWith": []
+        }
+      ],
+      "interior": [
+        {
+          "id": "z06-interior-adrenaline",
+          "name": "Adrenaline Red GT1",
+          "priceAdd": 0
+        },
+        {
+          "id": "z06-interior-jet-black-lux",
+          "name": "Jet Black Napa Luxury",
+          "priceAdd": 2995,
+          "incompatibleWith": []
+        }
+      ]
+    },
+    "reviews": [
+      {
+        "author": "Devon W.",
+        "rating": 5,
+        "summary": "Flat-plane V8 is manic. Z07 package is basically a street legal GT3 car."
+      },
+      {
+        "author": "Hannah L.",
+        "rating": 4,
+        "summary": "Wide body intimidates in parking lots. Paint pops under the configurator lights."
+      }
+    ],
+    "compareWith": [
+      "porsche-911-gt3-2024",
+      "mustang-gt-2026"
+    ]
+  }
+]

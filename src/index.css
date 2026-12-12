@@ -1,0 +1,320 @@
+@import "tailwindcss";
+
+/*
+  ConfigurAuto design system
+
+  The visual language is intentionally automotive rather than generic SaaS:
+  - graphite / off-white foundation
+  - configurable accent color
+  - grotesk UI typography
+  - tabular numerical typography
+  - Monroney/window-sticker inspired specification layout
+  - restrained borders and focus treatment
+
+  The --color-accent token is intentionally mutable at runtime by the
+  Configurator page so the interface can reflect the currently selected
+  vehicle paint/configuration.
+*/
+
+@theme {
+  --color-graphite: #14151a;
+  --color-offwhite: #e9e7e2;
+  --color-steel: #6b7280;
+
+  /*
+    This is the default accent.
+    Configurator.jsx may overwrite this CSS custom property at runtime
+    based on the selected vehicle paint.
+  */
+  --color-accent: #c1121f;
+
+  --color-surface: #1a1b21;
+  --color-surface-alt: #1d1e24;
+  --color-surface-raised: #25262d;
+
+  /*
+    These fonts are loaded by index.html.
+    The system fallbacks ensure the application remains readable if the
+    remote font request is unavailable.
+  */
+  --font-sans: "Space Grotesk", system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco,
+    Consolas, "Liberation Mono", monospace;
+}
+
+/*
+  --------------------------------------------------------------------------
+  Custom ConfigurAuto utilities
+  --------------------------------------------------------------------------
+*/
+
+/*
+  Accent text
+
+  Used for:
+  - active navigation
+  - selected states
+  - highlighted comparison values
+  - brand accent
+  - rating stars
+  - active controls
+
+  It deliberately reads from --color-accent instead of hard-coding the
+  default red so runtime vehicle-paint accent changes continue to work.
+*/
+@utility accent-text {
+  color: var(--color-accent);
+}
+
+/*
+  Accent keyboard-focus ring
+
+  This is intentionally a focus-visible treatment rather than a permanent
+  outline. It keeps the interface clean during mouse interaction while
+  retaining a clear keyboard accessibility indicator.
+
+  Existing components combine this utility with their own border/background
+  utilities, so this utility only owns the focus treatment.
+*/
+@utility accent-ring {
+  &:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+/*
+  Tabular numerical typography
+
+  Automotive specifications should visually line up like instrumentation
+  rather than ordinary proportional body text.
+
+  This utility is used for:
+  - price
+  - horsepower
+  - torque
+  - acceleration
+  - top speed
+  - model year
+  - other numeric readouts
+*/
+@utility font-tabular {
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings:
+    "tnum" 1,
+    "lnum" 1;
+}
+
+/*
+  Monroney-style specification grid
+
+  Two-column structure:
+    left  = specification label
+    right = specification value
+
+  The minimum-width declaration prevents long specification names from
+  collapsing the value column.
+*/
+@utility monroney-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 1.25rem;
+  row-gap: 0.625rem;
+  align-items: baseline;
+}
+
+/*
+  Monroney dotted separator
+
+  The specification sheet uses fine dotted rules between line items,
+  inspired by physical automotive window stickers.
+
+  color-mix keeps the separator subordinate to the actual information while
+  still remaining visible against the graphite/surface backgrounds.
+*/
+@utility monroney-dotted {
+  border-bottom: 1px dotted
+    color-mix(in srgb, var(--color-steel) 45%, transparent);
+}
+
+/*
+  --------------------------------------------------------------------------
+  Global document foundation
+  --------------------------------------------------------------------------
+*/
+
+html {
+  min-width: 320px;
+  background-color: var(--color-graphite);
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+
+  background-color: var(--color-graphite);
+  color: var(--color-offwhite);
+
+  font-family: var(--font-sans);
+
+  /*
+    Prevent browser text rendering from making the UI look heavier or
+    blurrier than intended on high-density displays.
+  */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /*
+    Keep the page vertically scrollable when a configurator panel,
+    specification sheet, review section, or future 3D module becomes taller
+    than the viewport.
+  */
+  overflow-x: hidden;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+a,
+select,
+input,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  color: inherit;
+}
+
+img,
+svg,
+canvas,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+a {
+  color: inherit;
+}
+
+/*
+  Remove the browser's inconsistent default focus outline only where the
+  application supplies its own accessible focus treatment.
+
+  We intentionally do not globally remove focus indication.
+*/
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/*
+  Text selection follows the active vehicle accent so the interface remains
+  visually coherent when Configurator.jsx changes --color-accent.
+*/
+::selection {
+  background-color: var(--color-accent);
+  color: var(--color-offwhite);
+}
+
+/*
+  Scrollbar styling
+
+  This is deliberately restrained. The scrollbar should feel like part of
+  the dark automotive interface rather than a bright browser default.
+*/
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-surface-raised) var(--color-graphite);
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background: var(--color-graphite);
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--color-surface-raised);
+  border: 2px solid var(--color-graphite);
+  border-radius: 999px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--color-steel);
+}
+
+/*
+  Respect users who request reduced motion while preserving all functional
+  behavior. This matters because the project uses Framer Motion and animated
+  numerical values elsewhere.
+*/
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+.workshop { max-width: 72rem; margin: auto; padding: clamp(1rem, 4vw, 3rem) 1.2rem 4rem; }
+.workshop header { margin-bottom: 2rem; }
+.workshop h1 { font-size: clamp(2.2rem, 5vw, 3.75rem); line-height: 1.1; font-weight: 650; letter-spacing: -.045em; }
+.workshop h2 { font-size: 1.55rem; font-weight: 600; margin: 1.6rem 0 .8rem; letter-spacing: -.025em; }
+.workshop h3 { font-size: 1.25rem; font-weight: 600; }
+.workshop header p, .workshop .caption, .panel p, .vehicle-card small { color: #aeb4c0; }
+.toolbar, .actions { display:flex; flex-wrap:wrap; align-items:end; gap:.7rem; margin:1rem 0; }
+.toolbar label { display:grid; gap:.25rem; font-size:.82rem; color:#bbc1cc; }
+.workshop :is(select,input:not([type=checkbox]),button), .actions a { background:#23262e; border:1px solid #575e6c; border-radius:.4rem; padding:.5rem .75rem; color:#f3f2ed; min-height:2.5rem; max-width:100%; }
+.workshop button, .actions a { cursor:pointer; }
+.workshop button:hover, .actions a:hover { background:#383d48; }
+.vehicle-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap:1rem; margin-top:1rem; }
+.vehicle-card,.panel { background:#1b1e25; border:1px solid #3c414b; border-radius:.65rem; overflow:hidden; }
+.panel,.vehicle-card>div:last-child { padding:1.1rem; }
+.vehicle-card:hover { border-color:#b6c1d4; }
+.vehicle-card strong { display:block; margin-top:1rem; font-variant-numeric:tabular-nums; }
+.vehicle-image,.vehicle-study { width:100%; aspect-ratio:2.1; object-fit:cover; }
+.vehicle-study { background:radial-gradient(ellipse at 50% 80%,#58616e,#252a33 73%); display:grid; place-items:center; }
+.coupe-profile { position:relative; width:70%; height:39%; border-radius:55% 85% 14% 18% / 89% 85% 25% 32%; background:linear-gradient(172deg,#e7e7ed -25%,var(--body-paint) 56%,#222 102%); box-shadow:0 14px 11px -9px #101115; }
+.coupe-profile::before { content:''; position:absolute; inset:5% 27% 55% 18%; border-radius:85% 93% 4% 8%; background:linear-gradient(25deg,#2a3649,#929fa7); }
+.coupe-profile i { position:absolute; bottom:-11%; left:13%; width:15%; aspect-ratio:1; border-radius:50%; background:radial-gradient(circle,#83909d 23%,#454951 26% 45%,#17191d 48%); }
+.coupe-profile i+i { left:auto; right:10%; }
+.studio-stage { height:clamp(15rem,40vw,26rem); overflow:hidden; background:#313947; border-radius:.6rem; }
+.transcript { max-width:65ch; font-size:1.2rem; padding:1rem 0; }
+.lane { display:grid; grid-template-columns:minmax(7rem,1fr) 2fr 4rem; gap:1rem; align-items:center; margin:.8rem 0; }
+.lane progress { width:100%; accent-color:#89badb; }
+:focus-visible,.accent-ring:focus-visible { outline: 2px solid #d2e9ff; outline-offset:3px; }
+.accent-text,.text-accent { color:color-mix(in srgb,var(--color-accent) 48%,white); }
+.text-steel { color:#a4adbb; }
+
+.course { background:#353b41; border:1px solid #70757e; border-radius:.4rem; padding:.6rem; margin:1rem 0; }
+.race-lane { position:relative; height:2.4rem; border-bottom:2px dashed #969ba0; }
+.course i { position:absolute; display:block; width:2rem; height:1rem; border-radius:50% 55% 16% 16%; bottom:.45rem; box-shadow:inset 0 -.2rem #20232a; }
+.course.pull { position:relative; height:5rem; background:linear-gradient(90deg,#555047 49.5%,#efdfc1 50%,#555047 50.5%); }
+.tug-team { position:absolute; top:2rem; width:8rem; transform:translateX(-50%); }
+.tug-team b { display:block; height:.2rem; background:#d4b38a; }
+.tug-team i { bottom:-.25rem; left:0; background:#8abddd; }
+.tug-team i:last-child { left:auto; right:0; background:#cfa550; }
