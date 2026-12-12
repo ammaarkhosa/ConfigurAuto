@@ -17,3 +17,7 @@ Installed the locked test dependencies in environment B. Extracted the CRC-check
 The verifier executes npm ci, npm run lint, npm test, npm run build, pip check, the backend import, scripts.migrate twice, scripts.seed twice, pytest, HTTP health and catalogue reads, then scripts/browser_smoke.py. There is no standalone TypeScript configuration. The dependency advisory scans were clean following updates. Vite reports the shared 3D chunk exceeds 500 kB. Starlette warns about future removal of its current httpx test-client integration. Neither warning stopped the suites.
 
 The studio, schema validation and provider failure paths were verified with controlled inputs. Manufacturer-specific mesh fidelity, physical engine sound reproduction, installed operating-system voices and live third-party quota availability are outside those test results.
+
+## Published archive
+
+The final 103-file ZIP passed its CRC check and extracted with one top-level directory. From that extraction, setup.ps1 completed a clean npm and Python installation, applied the SQLite migration and seeded three cars. A standalone production build transformed 1,035 modules in 18.60 seconds. The uploaded ZIP is 9,621,491 bytes. GitHub's asset digest matches the local SHA-256 in SHA256SUMS.txt. GitHub Actions independently passed on the [tagged source commit](https://github.com/ammaarkhosa/ConfigurAuto/actions/runs/48992223617).
