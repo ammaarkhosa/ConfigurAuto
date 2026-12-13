@@ -303,6 +303,16 @@ a {
 .coupe-profile i { position:absolute; bottom:-11%; left:13%; width:15%; aspect-ratio:1; border-radius:50%; background:radial-gradient(circle,#83909d 23%,#454951 26% 45%,#17191d 48%); }
 .coupe-profile i+i { left:auto; right:10%; }
 .studio-stage { height:clamp(15rem,40vw,26rem); overflow:hidden; background:#313947; border-radius:.6rem; }
+.drive-map { height:clamp(19rem,52vh,36rem); border-radius:.65rem; background:#cbcfcf; z-index:0; }
+.spec-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(9rem,1fr)); gap:.6rem; }
+.spec-grid dt,.catalogue-card small,.part-row p { color:#a4adba; font-size:.85rem; }
+.spec-grid dd { font-size:1.15rem; }
+.part-row { display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:.8rem 0; border-bottom:1px solid #383d48; }
+.part-row a,.caption a { text-decoration:underline; }
+.catalogue-card:hover { border-color:#89badb; }
+.workshop .toolbar select { min-width:0; max-width:100%; width:100%; }
+.workshop .toolbar label { min-width:0; max-width:100%; grid-template-columns:minmax(0,1fr); }
+.workshop button:disabled { opacity:.55; cursor:default; }
 .transcript { max-width:65ch; font-size:1.2rem; padding:1rem 0; }
 .lane { display:grid; grid-template-columns:minmax(7rem,1fr) 2fr 4rem; gap:1rem; align-items:center; margin:.8rem 0; }
 .lane progress { width:100%; accent-color:#89badb; }

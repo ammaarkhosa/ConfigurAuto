@@ -18,6 +18,8 @@ export default function App() {
             <NavLink to="/" end className={linkClass}>
               Garage
             </NavLink>
+            <NavLink to="/catalogue" className={linkClass}>World catalogue</NavLink>
+            <NavLink to="/drive" className={linkClass}>Test drive</NavLink>
             <NavLink to="/studio" className={linkClass}>Studio</NavLink>
             <NavLink to="/competition" className={linkClass}>Competition</NavLink>
             <NavLink to="/compare" className={linkClass}>

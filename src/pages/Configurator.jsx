@@ -560,6 +560,7 @@ export default function Configurator() {
           </p>
         </div>
 
+        <Link className="accent-ring rounded border px-2 py-1" to={'/drive?'+new URLSearchParams({car:car.id,...Object.fromEntries(Object.entries(selectedOptions).filter(([,v])=>v!=null))})}>Drive this build</Link>
         <Link className="accent-ring rounded border px-2 py-1" to="/studio" state={{carId:car.id, selectedOptions}}>Review this build</Link>
         <EngineSoundButton key={car.id}
           category={

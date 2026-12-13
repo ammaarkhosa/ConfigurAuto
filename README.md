@@ -1,6 +1,12 @@
 # ConfigurAuto
 
-Configure the Ford Mustang GT, Porsche 911 GT3 and Chevrolet Corvette Z06. Choose paint and compatible parts, inspect price and performance estimates, save a build, and compare base vehicles. The review studio stages a fictional presenter in rotating locations. Competition simulates an eighth-mile drag race and a static tug-of-war.
+Search 3,640 nameplates across 216 makes in the World catalogue. Explore 31,496 distinct powertrain records, select a model year and save builds in your browser garage. The featured Mustang GT, 911 GT3 and Corvette Z06 also have detailed price and option configurators.
+
+World builds support two manufacturer-listed cross-car components for selected 2022–2026 Subaru BRZ and Toyota GR86 configurations. Choose a powertrain and year to check fit, or match a part already installed on a saved garage build. Application links accompany each part. An unlisted model can be entered as a personal vehicle, saved, shared and driven using owner-supplied figures.
+
+Test drive a catalogue vehicle or garage build along one of 40 supplied circuit layouts, or draw a course by clicking the map or entering coordinates. The simulator follows the course at a capped cruise speed after an acceleration phase. Live map tiles require internet. Circuit geometry and low-resolution land outlines ship with the app. Open the current position in Google Maps from the drive screen.
+
+Vehicle data is adapted from [vehicle-makes-models](https://github.com/gor3a/vehicle-makes-models) and autoevolution under ODbL 1.0. The adapted database and its license are in `public/world/`. The index and per-make files can be regenerated with `scripts/import_world.py <source-directory>` from the two upstream CSV files and LICENSE-DATA. Circuit layouts are by [Tomislav Bacinger](https://github.com/bacinger/f1-circuits) under MIT. Land outlines are from [Natural Earth](https://www.naturalearthdata.com/).
 
 ## Run on Windows
 

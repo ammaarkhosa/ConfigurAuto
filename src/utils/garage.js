@@ -28,6 +28,20 @@ export function renameBuild(id, name, storage = localStorage) {
   if (build && name.trim()) storage.setItem(prefix + id, JSON.stringify({...build, name: name.trim().slice(0, 80)}))
 }
 
+export function duplicateBuild(build, title, storage = localStorage) {
+  const copy = {...build, id:crypto.randomUUID(), name:(title + ' copy').slice(0,80), serverId:null, savedAt:Date.now()}
+  storage.setItem(prefix + copy.id, JSON.stringify(copy))
+  return copy
+}
+
+export function updateLocalBuild(id, carId, selectedOptions, storage = localStorage) {
+  const build = JSON.parse(storage.getItem(prefix + id))
+  if (!build || build.carId !== carId || build.serverId) throw Error('This local build is unavailable.')
+  const updated = {...build, selectedOptions, savedAt:Date.now()}
+  storage.setItem(prefix + id, JSON.stringify(updated))
+  return updated
+}
+
 export function forgetBuild(id, storage = localStorage) {
   storage.removeItem(prefix + id)
 }

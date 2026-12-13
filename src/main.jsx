@@ -7,6 +7,9 @@ import Garage from './pages/Garage.jsx'
 const Configurator = lazy(() => import('./pages/Configurator.jsx'))
 const Studio = lazy(() => import('./pages/Studio.jsx'))
 const Competition = lazy(() => import('./pages/Competition.jsx'))
+const WorldCatalogue = lazy(() => import('./pages/WorldCatalogue.jsx'))
+const Drive = lazy(() => import('./pages/Drive.jsx'))
+const PersonalVehicle = lazy(() => import('./pages/PersonalVehicle.jsx'))
 import Compare from './pages/Compare.jsx'
 import { CarsProvider } from './context/CarsContext.jsx'
 import BuildRedirect from './pages/BuildRedirect.jsx'
@@ -18,6 +21,10 @@ createRoot(document.getElementById('root')).render(
         <Suspense fallback={<p role="status">Loading page…</p>}><Routes>
           <Route path="/" element={<App />}>
             <Route index element={<Garage />} />
+            <Route path="catalogue" element={<WorldCatalogue />} />
+            <Route path="catalogue/:id" element={<WorldCatalogue />} />
+            <Route path="personal-vehicle" element={<PersonalVehicle />} />
+            <Route path="drive" element={<Drive />} />
             <Route path="car/:id" element={<Configurator />} />
             <Route path="studio" element={<Studio />} />
             <Route path="competition" element={<Competition />} />

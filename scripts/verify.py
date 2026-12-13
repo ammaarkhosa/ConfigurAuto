@@ -85,6 +85,7 @@ def verify(pg_bin):
         stack.callback(stop,web)
         ready(origin,web)
         check([sys.executable,ROOT/"scripts/browser_smoke.py",origin],env)
+        check([sys.executable,ROOT/"scripts/browser_world.py",origin],env)
         print("Verification complete.",flush=True)
 
 

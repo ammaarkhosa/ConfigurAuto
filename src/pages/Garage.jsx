@@ -2,9 +2,10 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useCarsCatalog } from '../context/CarsContext'
 import { buildShareUrl } from '../utils/buildShare'
-import { forgetBuild, readGarage, rememberBuild, renameBuild } from '../utils/garage'
+import { duplicateBuild, forgetBuild, readGarage, renameBuild } from '../utils/garage'
 import { computeConfiguredPrice } from '../utils/optionCompatibility'
 import VehicleImage from '../components/VehicleImage'
+import { worldPath } from '../utils/worldCatalogue'
 
 const money = value => value.toLocaleString('en-US', {style:'currency', currency:'USD', maximumFractionDigits:0})
 
@@ -13,20 +14,22 @@ function SavedCard({build, car, refresh}) {
   const [name, setName] = useState(build.name)
   const [message, setMessage] = useState('')
   const title = build.name || (car ? car.make + ' ' + car.model : build.carId)
-  const link = buildShareUrl(build.carId, build.selectedOptions)
+  const world = build.carId.startsWith('world-')
+  const personal = build.carId === 'personal'
+  const link = personal ? location.origin+'/personal-vehicle?'+new URLSearchParams(build.selectedOptions) : world ? location.origin + worldPath(build.carId,build.selectedOptions) : buildShareUrl(build.carId, build.selectedOptions)
   function change(action) {
     try { action(); refresh(); setEditing(false) }
     catch { setMessage('Browser storage is unavailable.') }
   }
   return <article className="panel">
     <h3>{title}</h3>
-    <p>{car ? money(computeConfiguredPrice(car, build.selectedOptions)) : 'Vehicle unavailable'} · {build.serverId ? 'Server copy saved' : 'On this device'}</p>
+    <p>{personal ? 'Owner-supplied vehicle' : world ? 'World catalogue build' : car ? money(computeConfiguredPrice(car, build.selectedOptions)) : 'Vehicle unavailable'} · {build.serverId ? 'Server copy saved' : 'On this device'}</p>
     <div className="actions">
-      {car && <Link to={new URL(link).pathname + new URL(link).search}>Open / Edit</Link>}
+      {(car || world || personal) && <><Link to={new URL(link).pathname + new URL(link).search} state={world||personal ? {garageId:build.id} : null}>Open / Edit</Link><Link to={'/drive?car=garage-'+encodeURIComponent(build.id)}>Drive build</Link></>}
       <button onClick={async () => { const url = build.serverId ? location.origin + '/build/' + build.serverId : link
         try { await navigator.clipboard.writeText(url); setMessage('Link copied.') } catch { setMessage(url) } }}>Share</button>
       <button onClick={() => setEditing(!editing)}>Rename</button>
-      <button onClick={() => change(() => rememberBuild(build.carId, build.selectedOptions, null, title + ' copy'))}>Duplicate</button>
+      <button onClick={() => change(() => duplicateBuild(build,title))}>Duplicate</button>
       <button onClick={() => change(() => forgetBuild(build.id))}>Remove from garage</button>
     </div>
     {editing && <form onSubmit={event => {event.preventDefault(); change(() => renameBuild(build.id, name))}}>
@@ -52,7 +55,8 @@ export default function Garage() {
     .sort((a,b) => sort === 'price' ? a.basePrice-b.basePrice : sort === 'power' ? b.specs.horsepower-a.specs.horsepower : a.make.localeCompare(b.make))
   return <div className="workshop">
     <header><h1>Garage</h1></header>
-    <section><h2>Vehicle catalogue</h2>
+    <section className="panel"><h2>World catalogue</h2><p>Browse international models, choose a powertrain and save vehicles to this garage.</p><div className="actions"><Link to="/catalogue">Explore all makes</Link></div></section>
+    <section><h2>Featured configurators</h2>
       <div className="toolbar">
         <label>Search vehicles<input type="search" value={query} placeholder="Make, model or year" onChange={e=>setQuery(e.target.value)}/></label>
         <label>Make<select aria-label="Make" value={make} onChange={e=>setMake(e.target.value)}><option value="">All makes</option>{[...new Set(cars.map(c=>c.make))].sort().map(m=><option key={m}>{m}</option>)}</select></label>
@@ -65,7 +69,7 @@ export default function Garage() {
         <VehicleImage car={car}/><div><small>{car.year} · {car.bodyStyle}</small><h3>{car.make} {car.model}</h3>
         <p>{car.specs.horsepower} hp · {car.specs.drivetrain}</p><strong>{money(car.basePrice)}</strong></div>
       </Link>)}</div>
-      {!filtered.length && <p>No vehicles match these filters.</p>}
+      {!filtered.length && <p>No featured vehicles match these filters. <Link to={'/catalogue?'+new URLSearchParams({q:query,make})}>Search the world catalogue</Link></p>}
     <p className="caption mt-3">Representative model-generation photos · <a className="underline" href="/photos/CREDITS.txt">Photo credits</a></p></section>
     <section><h2>Your builds</h2>{storageError ? <p>Browser storage is unavailable.</p> : !builds.length && <p>Save a configuration to keep it in this browser.</p>}
     <div className="vehicle-grid">{builds.map(build=><SavedCard key={build.id} build={build} car={cars.find(c=>c.id===build.carId)} refresh={refresh}/>)}</div></section>
