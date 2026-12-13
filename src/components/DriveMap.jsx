@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import { loadCatalogueFile } from '../utils/worldCatalogue'
+import { mapPath } from '../utils/drive'
 
 export default function DriveMap({points,position,view,onPick}) {
   const host=useRef(null), layers=useRef(null), pick=useRef(onPick)
@@ -27,13 +28,16 @@ export default function DriveMap({points,position,view,onPick}) {
   },[])
   useEffect(()=>{
     const {map}=layers.current
-    if(view?.bounds) map.fitBounds(view.bounds,{padding:[25,25],maxZoom:16})
+    if(view?.bounds) map.fitBounds(mapPath(view.bounds),{padding:[25,25],maxZoom:16})
     else if(view?.center) map.setView(view.center,view.zoom)
   },[view])
-  useEffect(()=>{layers.current.path.setLatLngs(points)},[points])
+  useEffect(()=>{layers.current.path.setLatLngs(mapPath(points))},[points])
   useEffect(()=>{
     const {map,car}=layers.current
-    if(position) car.setLatLng(position).addTo(map); else car.remove()
+    if(position){
+      const [lat,lon]=position
+      car.setLatLng([lat,lon+360*Math.round((map.getCenter().lng-lon)/360)]).addTo(map)
+    }else car.remove()
   },[position])
   return <><div ref={host} className="drive-map" aria-label="Interactive driving map"/>
     {tileError && <p className="caption">Some map tiles are unavailable. The course line and simulation still work.</p>}</>

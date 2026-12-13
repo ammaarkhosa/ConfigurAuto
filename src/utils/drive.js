@@ -1,4 +1,20 @@
 const radians = Math.PI / 180
+
+// Keep adjacent points on the same copy of a wrapping map.
+export function mapPath(points) {
+  let previous=points[0]?.[1] ?? 0
+  return points.map(([lat,lon])=>{
+    previous=lon+360*Math.round((previous-lon)/360)
+    return [lat,previous]
+  })
+}
+
+export function lapDuration(length,acceleration,cruiseKph) {
+  const cruise=cruiseKph/3.6
+  const rampLength=cruise*cruise/(2*acceleration)
+  if(length<=rampLength) return Math.sqrt(2*length/acceleration)
+  return cruise/acceleration+(length-rampLength)/cruise
+}
 export function courseDistances(points) {
   const ends = [0]
   for (let i=1; i<points.length; i++) {

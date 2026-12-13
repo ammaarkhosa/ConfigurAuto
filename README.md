@@ -8,6 +8,8 @@ Test drive a catalogue vehicle or garage build along one of 40 supplied circuit 
 
 Vehicle data is adapted from [vehicle-makes-models](https://github.com/gor3a/vehicle-makes-models) and autoevolution under ODbL 1.0. The adapted database and its license are in `public/world/`. The index and per-make files can be regenerated with `scripts/import_world.py <source-directory>` from the two upstream CSV files and LICENSE-DATA. Circuit layouts are by [Tomislav Bacinger](https://github.com/bacinger/f1-circuits) under MIT. Land outlines are from [Natural Earth](https://www.naturalearthdata.com/).
 
+In **Test drive**, choose **Draw a course anywhere** to save a named route in this browser. Switching vehicles keeps your course and starts a fresh timed run. Your draft survives a refresh in the same tab. Import a GPX route or single-segment track, or export the selected circuit or custom course as a GPX file. Saved routes stay on this device.
+
 ## Run on Windows
 
 Install Node.js 24 with npm and Python 3.13 with pip. The Windows setup uses the dependency constraints from release verification. From the extracted ConfigurAuto directory, run:

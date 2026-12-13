@@ -17,3 +17,9 @@ Save world and personal vehicles in the browser garage, edit the same saved entr
 Drive a simulated course on 40 circuit outlines or draw a route using map clicks or coordinates. The local place index covers 7,342 cities and settlements. The live street map uses OpenStreetMap. A link opens the current position in Google Maps. Circuit data and low-resolution land outlines ship with the app.
 
 The studio offers script drafts and a concept-vehicle preview. Presenter production remains in progress. Private identity references and studies are excluded from distribution.
+
+## 1.2.0 — Reusable driving courses
+
+Save, update and reopen named custom courses on this device. Switch between vehicles to drive the same route, or refresh the tab to recover the active course. Import a GPX route or a single-segment track and export any circuit or drawn course. Invalid imports preserve the current draft.
+
+Test drives show simulated elapsed time, estimated total time and course progress. Routes crossing the international date line draw across the short longitude interval. Returning from a world model to its catalogue restores the search, make and page.

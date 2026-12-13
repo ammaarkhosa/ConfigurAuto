@@ -35,7 +35,7 @@ function Browse({models}) {
     <label>Manufacturer<select value={make} onChange={e=>change('make',e.target.value)}><option value="">All manufacturers</option>{makes.map(m=><option key={m}>{m}</option>)}</select></label></div>
     <p role="status">{results.length.toLocaleString()} matching models · Page {page} of {pages}</p>
     <div className="actions"><Link to="/personal-vehicle">Add an unlisted vehicle</Link></div>
-    <div className="vehicle-grid">{results.slice((page-1)*24,page*24).map(m=><Link className="panel catalogue-card" key={m.id} to={worldPath(m.id)}><small>{m.make}</small><h2>{m.model}</h2><p>{m.start || 'Year unlisted'}{m.end ? '–'+m.end : ''} · {m.count} powertrains</p></Link>)}</div>
+    <div className="vehicle-grid">{results.slice((page-1)*24,page*24).map(m=><Link className="panel catalogue-card" key={m.id} to={worldPath(m.id)} state={{catalogueQuery:params.toString()}}><small>{m.make}</small><h2>{m.model}</h2><p>{m.start || 'Year unlisted'}{m.end ? '–'+m.end : ''} · {m.count} powertrains</p></Link>)}</div>
     <div className="actions"><button disabled={page===1} onClick={()=>change('page',page-1)}>Previous</button><button disabled={page===pages} onClick={()=>change('page',page+1)}>Next</button></div>
     <p className="caption">Vehicle data adapted from <a href="https://github.com/gor3a/vehicle-makes-models">vehicle-makes-models</a> and <a href="https://www.autoevolution.com/">autoevolution</a> under <a href="/world/LICENSE-DATA.txt">ODbL 1.0</a>. Coverage varies by market and model.</p></>
 }
@@ -55,11 +55,11 @@ function Model({model, models, variants}) {
     try{
       const build=state?.garageId ? updateLocalBuild(state.garageId,id,selected)
         : rememberBuild(id,selected,null,[model.make,model.model,year].filter(Boolean).join(' '))
-      setParams(selected,{replace:true,state:{garageId:build.id}})
+      setParams(selected,{replace:true,state:{...state,garageId:build.id}})
       setMessage('Saved to your garage.')
     }catch {setMessage('Could not save this build. Check that it still exists and browser storage is available.')}
   }
-  return <><header><Link to="/catalogue">← World catalogue</Link><h1>{model.make} {model.model}</h1></header>
+  return <><header><Link to={{pathname:'/catalogue',search:state?.catalogueQuery || ''}}>← World catalogue</Link><h1>{model.make} {model.model}</h1></header>
     <div className="toolbar">{variants.length>0 && <label>Generation and powertrain<select value={spec.id} onChange={e=>change({variant:e.target.value})}>{variants.map(v=><option key={v.id} value={v.id}>{v.generation} · {v.engine}</option>)}</select></label>}
     {start && end>=start && <label>Model year<select value={year} onChange={e=>change({...spec && {variant:spec.id},year:e.target.value})}>{Array.from({length:end-start+1},(_,i)=><option key={i}>{start+i}</option>)}</select></label>}</div>
     {spec ? <dl className="spec-grid">{[['Output',spec.hp,'hp'],['Torque',spec.torque,'Nm'],['Top speed',spec.top,'km/h'],['0–100 km/h',spec.acceleration,'s'],['Transmission',spec.transmission,''],['Drivetrain',spec.drive,'']].map(([label,value,unit])=><div className="panel" key={label}><dt>{label}</dt><dd>{value ? value+' '+unit : 'Unlisted'}</dd></div>)}</dl> : <p>Powertrain specifications are unlisted for this model.</p>}
