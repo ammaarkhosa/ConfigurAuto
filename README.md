@@ -38,7 +38,7 @@ From the project root run `npm ci`, `python -m venv .venv`, and activate the env
 - The lightweight car is procedural. Choose **Load detailed 3D** for the licensed 11.2 MiB Car Concept GLB. This shared studio model illustrates paint, camera and lighting for all three vehicles. Exact manufacturer geometry and model-specific wheel/interior changes require licensed mapped assets.
 - **Save Build** keeps a copy in this browser. A connected API also creates a persistent share ID. **Share** makes the configuration available to anyone holding the link. Removing a garage entry removes its device membership. Previously shared links continue to resolve.
 - The comparison table uses base specifications. The configurator sticker uses the active selections. Option availability, prices and performance should be checked with the manufacturer before a purchase.
-- In **Studio**, create a Spanish or English track/touring review. The server selects the set and avoids recently used locations. An optional reference image personalizes a stylized character locally. Voice playback uses your browser’s installed voices. Offline mode uses a sample studio. A configured provider enables AI scripts.
+- In **Studio**, prepare an English or Spanish draft for a touring or track review. The server rotates illustrative sets. You can read the transcript with the device voice. Offline mode supplies a sample script, and a configured server provider can generate commentary.
 - **Competition** runs both cars under documented game assumptions. Reusing the seed reproduces both scores and the winner.
 
 ## Testing
